@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WhatsApp Layout (HTML+CSS)</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <div class="app">
+    <!-- Sidebar: רשימת אנשי קשר -->
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <h1 class="sidebar-title">צ׳אטים</h1>
+      </header>
+
+      <nav class="chat-list">
+        <button class="chat-item is-active" type="button">
+          <div class="avatar" aria-hidden="true"></div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">חן</span>
+              <span class="chat-time">10:41</span>
+            </div>
+            <div class="chat-preview">מה קורה?גגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגגג</div>
+          </div>
+        </button>
+
+        <button class="chat-item" type="button">
+          <div class="avatar" aria-hidden="true"></div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">אמא</span>
+              <span class="chat-time">אתמול</span>
+            </div>
+            <div class="chat-preview">תתקשר כשתוכל</div>
+          </div>
+        </button>
+
+        <button class="chat-item" type="button">
+          <div class="avatar" aria-hidden="true"></div>
+          <div class="chat-meta">
+            <div class="chat-top">
+              <span class="chat-name">עבודה</span>
+              <span class="chat-time">שבת</span>
+            </div>
+            <div class="chat-preview">שלחת את הקובץ?</div>
+          </div>
+        </button>
+      </nav>
+    </aside>
+
+    <!-- Chat: חלון צ'אט -->
+    <main class="chat">
+      <header class="chat-header">
+        <div class="chat-header-left">
+          <div class="avatar avatar--small" aria-hidden="true"></div>
+          <div class="chat-header-meta">
+            <div class="chat-header-name">חן</div>
+            <div class="chat-header-status">מחובר/ת</div>
+          </div>
+        </div>
+      </header>
+
+      <section class="messages" aria-label="הודעות בצ׳אט">
+        <div class="message message--in">
+          <div class="bubble">היי 🙂</div>
+          <div class="msg-time">10:39</div>
+        </div>
+
+        <div class="message message--out">
+          <div class="bubble">מה נשמע?</div>
+          <div class="msg-time">10:40</div>
+        </div>
+
+        <div class="message message--in">
+          <div class="bubble">בונה אתר כמו וואטסאפ 😄</div>
+          <div class="msg-time">10:41</div>
+        </div>
+      </section>
+
+      <footer class="composer">
+        <input class="composer-input" type="text" placeholder="הקלד הודעה..." />
+        <button class="composer-send" type="button">שלח</button>
+      </footer>
+    </main>
+  </div>
+</body>
+</html>

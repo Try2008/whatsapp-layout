@@ -1,0 +1,202 @@
+/* 1) איפוס בסיסי + חישוב רוחב/גובה צפוי */
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* 2) הקונטיינר הראשי: שתי עמודות על מסך רחב */
+.app {
+  height: 100vh;              /* גובה מסך מלא */
+  display: flex;              /* שתי עמודות */
+  background: #f0f2f5;
+}
+
+/* 3) Sidebar */
+.sidebar {
+  width: 320px;               /* רוחב קבוע כמו רשימת צ'אטים */
+  border-left: 1px solid #ddd;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;     /* כותרת למעלה, רשימה מתחת */
+}
+
+.sidebar-header {
+  padding: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.chat-list {
+  overflow-y: auto;           /* אם יש הרבה צ'אטים - גלילה */
+  padding: 8px;
+}
+
+/* פריט צ'אט */
+.chat-item {
+  width: 100%;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  text-align: right;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+.chat-item:hover {
+  background: #f5f6f6;
+}
+
+.chat-item.is-active {
+  background: #e9edef;
+}
+
+.avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #cfd4d9;
+  flex: 0 0 auto;
+}
+
+.avatar--small {
+  width: 38px;
+  height: 38px;
+}
+
+.chat-meta {
+  flex: 1;
+  min-width: 0;              /* מאפשר טקסט להיחתך יפה */
+}
+
+.chat-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: bold;
+}
+
+.chat-preview {
+  opacity: 0.7;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;   /* ... כמו וואטסאפ */
+}
+
+/* 4) אזור הצ'אט */
+.chat {
+  flex: 1;                    /* תופס את כל השאר */
+  display: flex;
+  flex-direction: column;     /* header למעלה, messages באמצע, composer למטה */
+  background: #efeae2;
+}
+
+/* header של הצ'אט */
+.chat-header {
+  background: #ffffff;
+  border-bottom: 1px solid #eee;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+}
+
+.chat-header-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-header-status {
+  font-size: 12px;
+  opacity: 0.7;
+}
+
+/* messages - צריך לגדול ולגלול */
+.messages {
+  flex: 1;                    /* תופס את כל האמצע */
+  overflow-y: auto;           /* גלילה */
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* הודעות */
+.message {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.message--in {
+  align-self: flex-start;     /* בצד שמאל (ביחס לכיוון) */
+}
+
+.message--out {
+  align-self: flex-end;       /* בצד ימין */
+}
+
+.bubble {
+  background: #ffffff;
+  padding: 10px 12px;
+  border-radius: 12px;
+}
+
+.message--out .bubble {
+  background: #d9fdd3;        /* ירקרק של "שלחת" */
+}
+
+.msg-time {
+  font-size: 11px;
+  opacity: 0.6;
+}
+
+/* composer - קבוע למטה */
+.composer {
+  background: #ffffff;
+  border-top: 1px solid #eee;
+  padding: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.composer-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  outline: none;
+}
+
+.composer-input:focus {
+  border-color: #9ad0f5;
+}
+
+.composer-send {
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .chat {
+    flex: 1;
+  }
+
+  .app {
+    height: 100dvh;
+  }
+}
